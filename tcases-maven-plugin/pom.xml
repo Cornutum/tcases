@@ -138,62 +138,24 @@
           </execution>
         </executions>
       </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-site-plugin</artifactId>
-        <version>3.22.0</version>
-        <configuration>
-            <locales>en</locales>
-        </configuration>
-        <dependencies>
-            <dependency>
-                <groupId>org.apache.maven.doxia</groupId>
-                <artifactId>doxia-module-apt</artifactId>
-                <version>2.2.0</version>
-            </dependency>
-        </dependencies>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-project-info-reports-plugin</artifactId>
-        <version>3.9.0</version>
-      </plugin>
     </plugins>
   </build>
 
   <reporting>
-    <plugins>
-      <plugin>
-          <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-plugin-report-plugin</artifactId>
-          <version>${maven.plugin.version}</version>
-        <reportSets>
-          <reportSet>
-            <reports>
-              <report>report-no-fork</report>
-            </reports>
-          </reportSet>
-        </reportSets>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-project-info-reports-plugin</artifactId>
-        <version>3.9.0</version>
-        <reportSets>
-          <reportSet>
-            <reports>
-              <report>index</report>
-              <report>summary</report>
-              <report>dependency-info</report>
-              <report>licenses</report>
-              <report>mailing-lists</report>
-              <report>scm</report>
-              <report>issue-management</report>
-            </reports>
-          </reportSet>
-        </reportSets>
-      </plugin>
-    </plugins>
+      <plugins>
+          <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-plugin-report-plugin</artifactId>
+              <version>${maven.plugin.version}</version>
+              <reportSets>
+                  <reportSet>
+                      <reports>
+                          <report>report-no-fork</report>
+                      </reports>
+                  </reportSet>
+              </reportSets>
+          </plugin>
+      </plugins>
   </reporting>
 
 </project>
