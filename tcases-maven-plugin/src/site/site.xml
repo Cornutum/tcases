@@ -35,14 +35,6 @@
             <item name="More Tips" href="usage.html#More_Tips"/>
 
         </menu>
-        
-        <menu name="Project Information">
-            <item name="Summary" href="summary.html"/>
-            <item name="Dependency Info" href="dependency-info.html"/>
-            <item name="License" href="licenses.html"/>
-            <item name="Source Repository" href="scm.html"/>
-            <item name="Issue Management" href="issue-management.html"/>
-        </menu>
 
     </body>
 </site>
