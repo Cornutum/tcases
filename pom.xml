@@ -124,6 +124,13 @@
             <configuration>
                 <locales>en</locales>
             </configuration>
+            <dependencies>
+                <dependency>
+                    <groupId>org.apache.maven.doxia</groupId>
+                    <artifactId>doxia-module-apt</artifactId>
+                    <version>2.1.0</version>
+                </dependency>
+            </dependencies>
         </plugin>
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
