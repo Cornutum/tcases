@@ -48,8 +48,8 @@ Tcases Plugin
   For full details on Tcases \-\-\- what it does and how it works \-\-\- see
   {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md}Tcases: The Complete Guide}}.
   If you feel this plugin is missing a feature or has a defect, you can submit the issue
-  {{{./issue-tracking.html}here}}. When creating a new issue, please provide a comprehensive
+  {{{./issue-management.html}here}}. When creating a new issue, please provide a comprehensive
   description of your concern. Especially for fixing defects it is crucial that the developers can
   reproduce your problem. For this reason, entire debug logs, POMs or most preferably little demo
   projects attached to the issue are very much appreciated.  Of course, patches are welcome,
-  too. Contributors can check out the project {{{./source-repository.html}source repository}}.
+  too. Contributors can check out the project {{{./scm.html}source repository}}.
