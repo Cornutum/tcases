@@ -13,7 +13,7 @@ Usage
   * {{{Running_Tcases_For_OpenAPI}Generate API test cases}} based on an OpenAPI v3 definition
   
 * {Running Tcases}
-
+  
   The {{{./tcases-mojo.html}tcases:tcases}} goal runs Tcases on the
   {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#defining-system-functions} system input definition}} for
   all of the Tcases {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#managing-a-tcases-project}projects}}
