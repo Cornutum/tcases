@@ -4,7 +4,7 @@
 }
 
 #bannerLeft h1:before {
-    content:url(http://www.cornutum.org/tcases/docs/cornutum-logo.png);
+    content:url(../images/cornutum-logo.png);
     vertical-align: middle;
     margin-left: 0.5em;
     margin-right: 0.5em;
