@@ -23,7 +23,7 @@ import java.util.Set;
 /**
  * Runs Tcases to generate test cases from one or more system input definition documents.
  * For full details on Tcases &mdash; what it does and how it works &mdash; see
- * <A href="http://www.cornutum.org/tcases/docs/Tcases-Guide.htm">Tcases: The Complete Guide</A> at www.cornutum.org.
+ * <A href="https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md">Tcases: The Complete Guide</A> at www.cornutum.org.
  *
  */
 @Mojo(name="tcases",defaultPhase=LifecyclePhase.GENERATE_TEST_RESOURCES)
