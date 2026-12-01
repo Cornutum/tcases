@@ -1,5 +1,13 @@
 # Release Notes #
 
+## 4.1.4 ##
+
+This release fixes a missing dependency in Tcases Maven Plugin that caused the following runtime failure.
+
+```
+A required class was missing org/codehaus/plexus/util/DirectoryScanner
+```
+
 ## 4.1.3 ##
 
 The sole purpose of this release is to upgrade dependencies. In particular, Tcases is now built using Java 21 -- you may need a more up-to-date
