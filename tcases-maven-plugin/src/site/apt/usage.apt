@@ -43,19 +43,21 @@ Usage
   {{{./tcases-mojo.html#contentType}content type configuration}}.
   
 
-* {Using JSON}
+* {JSON Or XML?}
 
-  Tcases can read and write documents using either XML or JSON data formats. Because XML is the original default format used by
-  Tcases, all of the examples in this guide assume you are using XML. But everything described here can also be done using JSON
-  files instead. To learn how, see {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md}Tcases: The Complete Guide}}.
+  The preferred form for all Tcases documents is JSON, which is capable of expressing all Tcases features and which is used for
+  all of the examples in this guide.
 
+  But the original version of Tcases used XML for all documents, and XML is still supported for older documents. You can find all
+  the details about using Tcases with XML in the {{{http://www.cornutum.org/tcases/docs/Tcases-Guide.htm}original version of this guide}},
+  including {{{http://www.cornutum.org/tcases/docs/Tcases-Guide.htm#json}how to convert an existing XML project into JSON}}.
 
 * {Generating Test Cases}
 
   Let's assume you are using the default Tcases configuration. Suppose you have a Tcases project
   defined by a system input definition file named
-  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.xml>>> that looks like
-  {{{http://www.cornutum.org/tcases/docs/examples/xml/find-Input.xml}this}}.
+  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.json>>> that looks like
+  {{{http://www.cornutum.org/tcases/docs/examples/json/find-Input.json}this}}.
 
   What happens when you run the following command?
 
@@ -64,32 +66,42 @@ mvn tcases:tcases
 +--------
 
   Tcases then generates a test definition file named
-  <<<$\{basedir\}/target/tcases/org/cornutum/tcases/find-Test.xml>>> that looks like this: for the
+  <<<$\{basedir\}/target/tcases/org/cornutum/tcases/find-Test.json>>> that looks like this: for the
   "find" function, a list of test case definitions, each of which defines values for all of the
   function's input variables.
 
 +--------
-<?xml version="1.0"?> 
-<TestCases system="Examples"> 
-  <Function name="find"> 
-    <TestCase id="0"> 
-      <Input type="arg"> 
-        <Var name="pattern.size" value="empty"/> 
-        <Var name="pattern.quoted" value="yes"/> 
-        <Var name="pattern.blanks" value="NA"/> 
-        <Var name="pattern.embeddedQuotes" value="NA"/> 
-        <Var name="fileName" value="defined"/> 
-      </Input> 
-      <Input type="env"> 
-        <Var name="file.exists" value="yes"/> 
-        <Var name="file.contents.linesLongerThanPattern" value="one"/> 
-        <Var name="file.contents.patterns" value="NA"/> 
-        <Var name="file.contents.patternsInLine" value="NA"/> 
-      </Input> 
-    </TestCase> 
-    ... 
-  </Function> 
-</TestCases> 
+{
+  "system": "Examples",
+  "find": {
+    "testCases": [
+      {
+        "id": 0,
+        "name": "pattern.size='empty'",
+        "has": {
+          "properties": "empty,fileExists,fileName,quoted"
+        },
+        "arg": {
+          "pattern.size": {
+            "value": "empty"
+          },
+          "pattern.quoted": {
+            "value": "yes"
+          },
+          "pattern.blanks": {
+            "NA": true
+          },
+          "pattern.embeddedQuotes": {
+            "NA": true
+          },
+          "fileName": {
+            "value": "defined"
+          }
+        },
+        ...
+      }
+      ...
+}}}
 +--------
 
 
@@ -100,8 +112,8 @@ mvn tcases:tcases
   So how about looking at the same information in a nice Web page on your browser?
 
   Suppose you have a Tcases project defined by a system input definition file named
-  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.xml>>> that looks like
-  {{{http://www.cornutum.org/tcases/docs/examples/xml/find-Input.xml}this}}.
+  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.json>>> that looks like
+  {{{http://www.cornutum.org/tcases/docs/examples/json/find-Input.json}this}}.
 
   What happens when you run the following command?
 
@@ -111,14 +123,14 @@ mvn tcases:tcases -Dhtml=true
 
   Tcases then writes test definitions in the form of an HTML file named
   <<<$\{basedir\}/target/tcases/org/cornutum/tcases/find-Test.htm>>> that looks like
-  {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#creating-an-html-report}this}}.
+  {{{https://www.cornutum.org/tcases/docs/find-Test-Html.png}this}}.
 
 
 * {Generating JUnit/TestNG Tests}
 
   Suppose you have a Tcases project defined by a system input definition file named
-  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.xml>>> that looks like
-  {{{http://www.cornutum.org/tcases/docs/examples/xml/find-Input.xml}this}}.
+  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.json>>> that looks like
+  {{{http://www.cornutum.org/tcases/docs/examples/json/find-Input.json}this}}.
 
   What happens when you run the following command?
 
@@ -169,8 +181,7 @@ mvn tcases:tcases -Djunit=true
 * {Selecting Projects To Execute}
 
   You can control which Tcases projects are executed using the <<inputDef>> configuration parameter. By default,
-  the <<inputDef>> is "\*\*/\*-Input.xml", which will execute any system input definition within the <<inputDir>> that
-  matches this pattern.
+  <<inputDef>> is a pattern that matches all files of the form "*-Input.xml" or "*-Input.json" within the <<inputDir>>.
 
   To execute system input definitions that match multiple patterns, use the <<inputDefs>> list:
 
@@ -182,8 +193,8 @@ mvn tcases:tcases -Djunit=true
     ...
     <configuration>
       <inputDefs>
-        <inputDef>**/*-This.xml</inputDef>
-        <inputDef>**/*-That.xml</inputDef>
+        <inputDef>**/*-This.json</inputDef>
+        <inputDef>**/*-That.json</inputDef>
         <inputDef>**/*-The-Other.xml</inputDef>
       </inputDefs>
       ...
@@ -196,7 +207,7 @@ mvn tcases:tcases -Djunit=true
   You can execute exactly one system input definition using the <<inputDef>> parameter like this:
 
 +--------
-mvn tcases:tcases -DinputDef="**/My-Project-Input.xml"
+mvn tcases:tcases -DinputDef="**/My-Project-Input.json"
 +--------
 
   You can do the same thing even more simply using the <<project>> parameter, which matches the input definition for the
@@ -255,9 +266,9 @@ mvn tcases:tcases -Dproject=My-Project
   Tcases will reuse as much of the base test cases as possible, extending or modifying them only as needed. 
 
   The base test definition file for the project is specified by the <<testDef>> configuration
-  parameter. By default, this is <<*-Test.xml>>, where the <<*>> wildcard stands for the <<$\{projectName\}>> for
-  the project. For example, if the project input definition file is <<<find-Input.xml>>>, then the default
-  base test definition file is <<<find-Test.xml>>>.
+  parameter. By default, this is <<*-Test.json>>, where the <<*>> wildcard stands for the <<$\{projectName\}>> for
+  the project. For example, if the project input definition file is <<<find-Input.json>>>, then the default
+  base test definition file is <<<find-Test.json>>>.
 
   If a base definition file matching the <<testDef>> pattern exists in the project directory,
   Tcases will use it by default. But you might prefer to ignore previous test cases and just create
@@ -279,20 +290,25 @@ mvn tcases:tcases -DnewTests=true
 
   For example, let's assume you are using the default Tcases configuration, and you have a Tcases
   project defined by a system input definition file named
-  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.xml>>>. What happens when you run the following command?
+  <<<$\{basedir\}/src/test/tcases/org/cornutum/tcases/find-Input.json>>>. What happens when you run the following command?
 
 +--------
-mvn tcases:reduce -DinputDef="**/find-Input.xml"
+mvn tcases:reduce -DinputDef="**/find-Input.json"
 +--------
 
-  Now there is a new <<<find-Generators.xml>>> file that looks something like this: a
+  Now there is a new <<<find-Generators.json>>> file that looks something like this: a
   generator definition that uses a random seed for all functions.
 
 +--------
-<Generators>
-  <TupleGenerator function="*" seed="1909310132352748544" tuples="1">
-  </TupleGenerator>
-</Generators>
+{
+  "find": {
+    "tuples": 1,
+    "seed": 8416459082490090496
+  },
+  "*": {
+    "tuples": 1
+  }
+}
 +--------
 
   But why this seed value? Because, after trying several different values, this one produced the
@@ -331,9 +347,12 @@ mvn tcases:tcases -Dseed=299293214
   it will create one.
 
 +--------
-<Generators> 
-  <TupleGenerator seed="299293214"/> 
-</Generators> 
+{
+  "*": {
+    "tuples": 1,
+    "seed": 299293214
+  }
+}
 +--------
 
   If you'd like to randomize combinations but you're not particular about the seed value, set the
@@ -357,9 +376,11 @@ mvn tcases:tcases -DdefaultTupleSize=2
   it will create one.
 
 +--------
-<Generators> 
-  <TupleGenerator tuples="2"/> 
-</Generators> 
+{
+  "*": {
+    "tuples": 2
+  }
+}
 +--------
 
 
@@ -382,11 +403,12 @@ mvn tcases:tcases -DdefaultTupleSize=2
   run Tcases with this generator definition.
 
 +--------
-<Generators> 
-  <TupleGenerator function="find" seed="200712190644"> 
-    ... 
-  </TupleGenerator> 
-</Generators> 
+{
+  "find": {
+    "seed": 8416459082490090496
+  },
+  ...
+}
 +--------
 
   The results of random combination can be very interesting. First, you can end up with test cases
@@ -423,43 +445,53 @@ mvn tcases:tcases -DdefaultTupleSize=2
   have a test case that has exactly one line longer. Therefore:
 
 +--------
-<VarSet name="file" when="fileName"> 
-  ... 
-  <VarSet name="contents" when="fileExists"> 
-    <Var name="linesLongerThanPattern"> 
-      <Value name="one" property="matchable"/> 
-      ...
-    </Var> 
-    ... 
-  </VarSet> 
-</VarSet> 
+"file": {
+  "members": {
+    ...
+    "contents": {
+      "members": {
+        "linesLongerThanPattern": {
+          "values": {
+            "one": { "properties": ["matchable"]},
+            ...
+          }
+        },
+      }
+    }
+  }
+}
 +--------
 
   But this is a corner case that doesn't bear repeating. It's a chore to create a test file that
   meets this special condition, and it's complicated to stretch such a file to meet additional
   conditions. Moreover, it's unlikely that this special condition will have higher-order
-  interactions with other variable combinations. So let's add <<once="true">> to request Tcases to
+  interactions with other variable combinations. So let's add <<"once": true>> to request Tcases to
   include this value in only one test case.
 
 +--------
-<VarSet name="file" when="fileName"> 
-  ... 
-  <VarSet name="contents" when="fileExists"> 
-    <Var name="linesLongerThanPattern"> 
-      <Value name="one" property="matchable" once="true"/> 
-      ...
-    </Var> 
-    ... 
-  </VarSet> 
-</VarSet> 
+"file": {
+  "members": {
+    ...
+    "contents": {
+      "members": {
+        "linesLongerThanPattern": {
+          "values": {
+            "one": { "properties": ["matchable"], "once": true},
+            ...
+          }
+        },
+      }
+    }
+  }
+}
 +--------
   
-  Nice! But keep in mind that this hint may not always be respected. Even when <<once="true">>, a <<Value>>
+  Nice! But keep in mind that this hint may not always be respected. Even when <<"once": true>> is specified, a value
   may be used more than once if it is needed to satisfy a constraint in remaining test cases.
 
-  Although the <<once>> shortcut applies only to a default 1-tuple for a single variable, there is also a more
-  general way to define once-only exceptions to higher-order combinations, by adding
-  {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#avoiding-unneeded-combinations} <<Once>>}} elements to your generator
+  Although the <<"once": true>> shortcut applies only to a default 1-tuple for a single variable, there is also a more
+  general way to define once-only exceptions to higher-order combinations, by adding a list of
+  {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#avoiding-unneeded-combinations} <<once>>}} tuples to your generator
   definition.
 
 
@@ -467,7 +499,7 @@ mvn tcases:tcases -DdefaultTupleSize=2
 
   The test case definitions that Tcases produces are not directly executable. Their purpose is to
   specify and guide the construction of actual tests. But because test case definitions appear in a
-  well-defined XML document, it's not hard to transform them into a more concrete form, using XSLT
+  well-defined document, it's not hard to transform them into a more concrete form, using XSLT
   stylesheets and {{{https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md#using-output-annotations} output annotations}}. 
 
   For example, the following configuration sends Tcases output to a file named

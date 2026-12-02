@@ -17,7 +17,7 @@
     <menu name="Examples">
       <item name="Running Tcases" href="usage.html#Running_Tcases"/>
       <item name="Running Tcases for OpenAPI" href="usage.html#Running_Tcases_For_OpenAPI"/>
-      <item name="Using JSON" href="usage.html#Using_JSON"/>
+      <item name="JSON Or XML?" href="usage.html#JSON_Or_XML"/>
       <item name="Generating Test Cases" href="usage.html#Generating_Test_Cases"/>
       <item name="Generating An HTML Report" href="usage.html#Generating_An_HTML_Report"/>
       <item name="Generating JUnit Tests" href="usage.html#Generating_JUnitTestNG_Tests"/>
@@ -29,16 +29,6 @@
       <item name="Transforming Test Cases" href="usage.html#Transforming_Test_Cases"/>
       <item name="Simple Generators" href="usage.html#Simple_Generator_Definitions"/>
       <item name="More Tips" href="usage.html#More_Tips"/>
-
     </menu>
-    
-    <menu name="Project Information">
-      <item name="Summary" href="summary.html"/>
-      <item name="Maven Coordinates" href="dependency-info.html"/>
-      <item name="License" href="licenses.html"/>
-      <item name="Source Code Management" href="scm.html"/>
-      <item name="Issue Management" href="issue-management.html"/>
-    </menu>
-
   </body>
 </project>

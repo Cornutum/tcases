@@ -18,7 +18,7 @@ import java.util.Set;
 
 /**
  * Runs the Tcases Reducer. For full details on the Reducer &mdash; what it does and how it works &mdash; see
- * <A href="http://www.cornutum.org/tcases/docs/Tcases-Guide.htm">Tcases: The Complete Guide</A> at www.cornutum.org.
+ * <A href="https://github.com/Cornutum/tcases/blob/master/Tcases-Guide.md">Tcases: The Complete Guide</A> at www.cornutum.org.
  *
  */
 @Mojo(name="reduce")
