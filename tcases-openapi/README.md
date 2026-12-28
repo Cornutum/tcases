@@ -32,7 +32,7 @@ API directly from your OpenAPI definition? You do now.
 ## Then use Tcases to generate your API test cases ##
 
 Consider the standard example for an OpenAPI (Version 3) definition: the [Pet Store
-API](https://github.com/OAI/OpenAPI-Specification/blob/master/examples/v3.0/petstore-expanded.yaml). This defines all of
+API](https://learn.openapis.org/examples/v3.0/petstore-expanded.html). This defines all of
 the requests and responses for an API to access the resources of the Swagger Pet Store.
 
 Suppose you wanted to test this API. What test cases would you need? To find out, run the following command.
